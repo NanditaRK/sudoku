@@ -3,6 +3,7 @@
 
 #include "game.h"
 #include "board.h"
+#include "solver.h"
 
 int main(int argc, char* argv[]){
 
@@ -17,7 +18,8 @@ int main(int argc, char* argv[]){
     int level = atoi(argv[1]); // will default to 1 if invalid argument
 
     sudoku_game game = init_game(level);
-    print_board(game);
+    solve_sudoku(game.game_board);
+    print_board(game.game_board);
 
     return 0;
 }
