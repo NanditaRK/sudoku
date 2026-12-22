@@ -1,11 +1,15 @@
 CC ?= gcc
-CFLAGS = -Wall -Wextra
+CFLAGS = -Wall -Wextra -Iinclude
 
-.PHONY: app all clean
+.PHONY: app clean
 
 app: 
-	$(CC) $(CFLAGS) -Iinclude src/main.c src/game.c src/board.c -o build/sudoku
+	mkdir -p build
+	$(CC) $(CFLAGS) src/main.c src/game.c src/board.c src/solver.c -o build/sudoku
 
+test: build/sudoku
+	mkdir -p build
+	$(CC) $(CFLAGS) tests/test_solver.c src/game.c src/board.c src/solver.c -o build/test
 clean:
-	rm -rf ./build/*
+	rm -rf build/*
 
