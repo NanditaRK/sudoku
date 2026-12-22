@@ -37,16 +37,16 @@ int** init_board(){
     return board;
 }
 
-void print_board(sudoku_game game){
+void print_board(int** board){
 
-    if(game.game_board == NULL){
+    if(board == NULL){
         return;
     }
 
     for(int row = 0; row < BOARD_SIZE; row++){
         for(int col = 0; col < BOARD_SIZE; col++){
 
-            int val = game.game_board[row][col];
+            int val = board[row][col];
 
             if(col == BOARD_SIZE - 1){
                 printf("%d\n", val);
