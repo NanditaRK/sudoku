@@ -4,14 +4,14 @@
 #define BOARD_SIZE 9
 
 /**
- * Initializes a 2D integer array with random values.
+ * Initializes a 2D integer array with zero values.
  * 
  * Returns the array.
  */
 int** init_board();
 
 /**
- * Takes in number from 0-9 that will be used to fill in a single square
+ * Takes in number from 1-9 that will be used to fill in a single square
  * on the board.
  * 
  * Returns 1 on success, 0 on error.

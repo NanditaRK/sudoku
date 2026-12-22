@@ -4,11 +4,9 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-#include <time.h>
 
 int** init_board(){
 
-    srand(time(NULL));
 
     // allocate memory for row pointers
     int** board = malloc(BOARD_SIZE * sizeof(int*));
@@ -32,7 +30,7 @@ int** init_board(){
         }
 
         for(int col = 0; col < BOARD_SIZE; col++){
-            board[row][col] = (rand() % 9) + 1;
+            board[row][col] = 0;
         }
     }
 
