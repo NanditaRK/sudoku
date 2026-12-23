@@ -37,6 +37,47 @@ int** init_board(){
     return board;
 }
 
+grid_position choose_random_position(){
+    int row = rand() % BOARD_SIZE;
+    int col = rand() % BOARD_SIZE;
+
+    grid_position random_position = {row, col};
+
+    return random_position;
+}
+
+int** generate_puzzle_board(int** board, int level){
+
+    int clues;
+
+    switch(level){
+        case 0:
+            clues = 50;
+        case 1:
+            clues = 45;
+        case 2: 
+            clues = 41;
+        default:
+            clues = 50;
+    }
+
+    int to_solve_cells = (BOARD_SIZE * BOARD_SIZE) - clues;
+
+
+    for(int i = 0; i < to_solve_cells; i++){
+        grid_position position;
+        do{
+            position = choose_random_position();
+        } while(board[position.row][position.col] == 0);
+
+        board[position.row][position.col] = 0;
+
+    }
+
+    return board;
+
+}
+
 void print_board(int** board){
 
     if(board == NULL){
