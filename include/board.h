@@ -2,13 +2,27 @@
 #define BOARD_H
 
 #define BOARD_SIZE 9
-
+#include "solver.h"
 /**
  * Initializes a 2D integer array with zero values.
  * 
  * Returns the array.
  */
 int** init_board();
+
+/**
+ * Chooses a random row, column position in the board.
+ * 
+ * Returns a grid_position position.
+ */
+grid_position choose_random_position();
+
+/**
+ * Generates a board for user to solve with a specific difficulty level.
+ * 
+ * Returns the generated sudoku puzzle board.
+ */
+int** generate_puzzle_board(int** board, int level);
 
 /**
  * Takes in number from 1-9 that will be used to fill in a single square
