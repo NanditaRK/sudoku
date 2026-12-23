@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 #include "game.h"
 #include "board.h"
@@ -9,6 +10,8 @@ int main(int argc, char* argv[]){
 
     // arguments taken is difficult of game (0, 1, 2)
     printf("Welcome to the sudoku game!\n");
+
+    srand(time(NULL));
 
     if(argc != 2){
         printf("Incorrect usage of arguments. Please specify the level(0, 1, 2)");
