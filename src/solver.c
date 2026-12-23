@@ -1,7 +1,5 @@
 #include "solver.h"
 #include "board.h"
-#include <stdio.h>
-#include <time.h>
 #include <stdlib.h>
 
 bool is_valid_move(int** board, grid_position position, int num){
@@ -55,7 +53,7 @@ grid_position find_empty(int** board){
 }
 
 int* shuffle_digits(int n){
-    srand(time(NULL));
+
     int* digits = malloc(n * sizeof(int));
 
     for(int i = 0; i < n; i++){
