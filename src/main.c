@@ -19,6 +19,7 @@ int main(int argc, char* argv[]){
 
     sudoku_game game = init_game(level);
     solve_sudoku(game.game_board);
+    generate_puzzle_board(game.game_board, level);
     print_board(game.game_board);
 
     return 0;
