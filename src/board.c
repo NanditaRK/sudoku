@@ -78,6 +78,13 @@ int** generate_puzzle_board(int** board, int level){
 
 }
 
+int fill_square(int** board, grid_position position, int fill_num){
+
+    board[position.row][position.col] = fill_num;
+
+    return fill_num;
+}
+
 void print_board(int** board){
 
     if(board == NULL){
