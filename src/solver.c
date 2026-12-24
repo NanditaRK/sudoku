@@ -6,14 +6,14 @@ bool is_valid_move(int** board, grid_position position, int num){
 
     // check if num is already in the row
     for(int i = 0; i < BOARD_SIZE; i++){
-        if(num == board[position.row][i]){
+        if((num == board[position.row][i]) && (i != position.col)){
             return false;
         }
     }
 
     // check if num is already in the col
     for(int i = 0; i < BOARD_SIZE; i++){
-        if(num == board[i][position.col]){
+        if((num == board[i][position.col]) && (i != position.row)){
             return false;
         }
     }
