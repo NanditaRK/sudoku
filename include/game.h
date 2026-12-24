@@ -38,6 +38,11 @@ void increase_num_games();
  */
 void decrease_num_games();
 
+/**
+ * Returns wether or not a board has been solved.
+ */
+bool is_solved(int** board);
+
 
 
 

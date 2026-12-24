@@ -23,7 +23,31 @@ int main(int argc, char* argv[]){
     sudoku_game game = init_game(level);
     solve_sudoku(game.game_board);
     generate_puzzle_board(game.game_board, level);
-    print_board(game.game_board);
+    
+    int fill_row;
+    int fill_col;
+    int fill_num;
+    grid_position fill_position;
+
+    while(!is_solved(game.game_board)){
+        print_board(game.game_board);
+        printf("Enter the row you want to fill (1-9): ");
+        scanf("%d", &fill_row);
+        printf("Enter the col you want to fill (1-9): ");
+        scanf("%d", &fill_col);
+        printf("Enter the number you want to fill the square with (1-9): ");
+        scanf("%d", &fill_num);
+
+        fill_position.row = fill_row - 1; // account for indexing
+        fill_position.col = fill_col - 1; // account for indexing
+
+        if(is_valid_move(game.game_board, fill_position, fill_num)){
+            fill_square(game.game_board, fill_position, fill_num);
+        } else {
+            fprintf(stderr, "INCORRECT ANSWER!\n");
+        }
+
+    }
 
     return 0;
 }
