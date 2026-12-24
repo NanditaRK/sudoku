@@ -30,13 +30,13 @@ int** generate_puzzle_board(int** board, int level);
  * 
  * Returns 1 on success, 0 on error.
  */
-int fill_square(int row, int col, int fill_num);
+int fill_square(int** board, grid_position position, int fill_num);
 
 /**
  * Prints all values of the sudoku board from left to right and top to bottom.
  * 
  */
-void print_board();
+void print_board(int** board);
 
 /**
  * Frees all memory that is allocated for the board.
