@@ -18,3 +18,13 @@ Although this isn't a guaranteed way to measure difficulty, it is often true.
 The only caveat is when removing numbers from the solved puzzle that is generated in solver.c, we have to ensure we still only
 have one possible solution for the sudoku.
 
+
+## Future things to do
+
+There are some things that I want to do in the future with the sudoku board: 
+
+- create a sudoku board square data structure
+    - this will help keep track of wether the square is a given square (generated at the start) or filled in by user
+- add graphics wether it be a better tui with color or highligting of the user chosen square or a gui
+- incorporate timing and playing multiple games that show stats
+
