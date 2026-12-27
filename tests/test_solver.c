@@ -2,6 +2,7 @@
 #include <stdio.h> 
 
 #include "solver.h"
+#include "tests.h"
 
 void test_shuffle_digits(){
 
@@ -12,7 +13,6 @@ void test_shuffle_digits(){
     }
 }
 
-int main(void){
+void solver_tests_runner(){
     test_shuffle_digits();
-    return 0;
 }

@@ -9,7 +9,7 @@ app:
 
 test: build/sudoku
 	mkdir -p build
-	$(CC) $(CFLAGS) tests/test_solver.c src/game.c src/board.c src/solver.c -o build/test
+	$(CC) $(CFLAGS) tests/test_solver.c tests/test_game.c tests/test_runner.c src/game.c src/board.c src/solver.c -o build/test
 clean:
 	rm -rf build/*
 
