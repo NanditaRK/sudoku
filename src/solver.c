@@ -1,12 +1,14 @@
 #include "solver.h"
 #include "board.h"
 #include <stdlib.h>
+#include <stdio.h>
 
 bool is_valid_move(int** board, grid_position position, int num){
 
     // check if num is already in the row
     for(int i = 0; i < BOARD_SIZE; i++){
         if((num == board[position.row][i]) && (i != position.col)){
+            printf("Invalid position found in same row.");
             return false;
         }
     }
@@ -14,6 +16,7 @@ bool is_valid_move(int** board, grid_position position, int num){
     // check if num is already in the col
     for(int i = 0; i < BOARD_SIZE; i++){
         if((num == board[i][position.col]) && (i != position.row)){
+            printf("Invalid position found in same col.");
             return false;
         }
     }
@@ -26,7 +29,8 @@ bool is_valid_move(int** board, grid_position position, int num){
 
     for(int r = start_row; r < end_row; r++){
         for(int c = start_col; c < end_col; c++){
-            if(board[r][c] == num){
+            if((board[r][c] == num) && (r != position.row) && (c != position.col)){
+                printf("Invalid position found in same col.");
                 return false;
             }
         }
