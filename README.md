@@ -23,8 +23,8 @@ have one possible solution for the sudoku.
 
 There are some things that I want to do in the future with the sudoku board: 
 
-~~ - create a sudoku board square data structure ~~
-~~    - this will help keep track of wether the square is a given square (generated at the start) or filled in by user ~~
-~~ - add graphics wether it be a better tui with color or highligting of the user chosen square or a gui ~~
-~~ - incorporate timing and playing multiple games that show stats ~~
+- ~~create a sudoku board square data structure~~
+    - ~~this will help keep track of wether the square is a given square (generated at the start) or filled in by user~~
+- ~~add graphics wether it be a better tui with color or highligting of the user chosen square or a gui~~
+- ~~incorporate timing and playing multiple games that show stats~~
 - add color graphics with something like notcurses or some other c graphics library
