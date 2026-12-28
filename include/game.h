@@ -1,14 +1,14 @@
+
 #ifndef GAME_H
 #define GAME_H
 
 #include <stdbool.h>
-
-static int num_games = 0;
+#include "board.h"
 
 typedef enum{
     EASY = 0,
     MEDIUM = 1,
-    HARD = 2,
+    HARD = 2
 } LEVEL;
 
 typedef struct{
@@ -16,34 +16,34 @@ typedef struct{
     int** game_board;
     LEVEL level;
     bool completed;
-
+    bool fixed_cells[BOARD_SIZE][BOARD_SIZE];
 } sudoku_game;
 
 /**
  * Creates a brand new sudoku_game with the user specified difficulty
  * level.
- * 
+ *
  * Returns a sudoku_game.
  */
 sudoku_game init_game(LEVEL level);
 
 /**
- * Increases the static global counter of games that have been created.
+ * Gets a valid integer input from the user within a specified range.
+ *
+ * Returns the integer input or -1 on EOF.
  */
-void increase_num_games();
+int get_valid_input(const char *prompt, int min, int max);
 
 /**
- * Decreases the static global counter of games that have been created. 
- * Typically to be used if user wants to cancel the number of games.
+ * Runs the sudoku game and allows the user to fill in empty squares.
+ *
+ * Returns true if the game is completed, false otherwise.
  */
-void decrease_num_games();
+bool play_game(sudoku_game *game);
 
 /**
- * Returns wether or not a board has been solved.
+ * Returns whether or not a board has been solved.
  */
 bool is_solved(int** board);
-
-
-
 
 #endif

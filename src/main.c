@@ -1,105 +1,132 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include <errno.h>
-#include <limits.h>
+#include <ctype.h>
 
 #include "game.h"
 #include "board.h"
 #include "solver.h"
+#include "timer.h"
+#include "stats.h"
 
 
-int get_valid_input(const char *prompt){
-    char buffer[100];
-    char *endptr;
-    long input;
-
-    while(1){
-        printf("%s", prompt);
-
-        if(fgets(buffer, sizeof(buffer), stdin) == NULL){
-            return -1; // EOF or input error
-        }
-
-        errno = 0;
-        input = strtol(buffer, &endptr, 10);
-
-        if(endptr == buffer) {
-            printf("Please enter a valid number.\n");
-            continue;
-        }
-
-        // skip whitespace after the number
-        while(*endptr == ' ' || *endptr == '\t' || *endptr == '\n' || *endptr == '\r'){
-            endptr++;
-        }
-
-        if(*endptr != '\0'){
-            printf("Please enter numbers only.\n");
-            continue;
-        }
-
-        if(errno == ERANGE || input < INT_MIN || input > INT_MAX){
-            printf("Number is too large.\n");
-            continue;
-        }
-
-        if(input < 1 || input > 9){
-            printf("Please enter a number between 1 and 9.\n");
-            continue;
-        }
-
-        return (int)input;
-    }
-}
-
-int main(int argc, char* argv[]){
-
-    // arguments taken is difficult of game (0, 1, 2)
-    printf("Welcome to the sudoku game!\n");
+int main(void){
 
     srand(time(NULL));
 
-    if(argc != 2){
-        printf("Incorrect usage of arguments. Please specify the level(0, 1, 2)");
+    game_statistics stats;
+
+    // initialize statistics
+    init_statistics(&stats);
+
+    // load previously saved statistics
+    if(!load_statistics(&stats, "stats.dat")){
+        printf("No previous statistics found. Starting fresh.\n");
+    }
+
+    printf("Welcome to the sudoku game!\n\n");
+
+    print_statistics(&stats);
+
+    printf("\nInput N to start a new game or any other key to exit: ");
+
+    char user_input;
+
+    if(scanf(" %c", &user_input) != 1){
+        return 0;
+    }
+
+    user_input = toupper((unsigned char)user_input);
+
+    if(user_input != 'N'){
+        return 0;
+    }
+
+    // get desired difficulty level
+    LEVEL level = get_valid_input(
+        "Sudoku levels\n 0: Easy\n 1: Medium\n 2: Hard\nEnter the desired level: ",
+        EASY,
+        HARD
+    );
+
+    if(level == -1){
+        return 0;
+    }
+
+    // initialize game
+    sudoku_game game = init_game(level);
+
+    if(game.game_board == NULL){
+        fprintf(stderr, "Could not initialize game.\n");
         return 1;
     }
 
-    int level = atoi(argv[1]); // will default to 1 if invalid argument
+    // generate a complete sudoku board
+    printf("\nGenerating Sudoku puzzle...\n");
 
-    sudoku_game game = init_game(level);
-    solve_sudoku(game.game_board);
-    generate_puzzle_board(game.game_board, level);
-    
-    int fill_row;
-    int fill_col;
-    int fill_num;
-    grid_position fill_position;
+    if(!solve_sudoku(game.game_board)){
+        fprintf(stderr, "Could not generate Sudoku solution.\n");
 
-    int retry = false;
+        free_board(game.game_board);
 
-    while(!is_solved(game.game_board) || retry == true){
-        print_board(game.game_board);
-        
-        fill_row = get_valid_input("Enter the row (1-9): ");
-        fill_col = get_valid_input("Enter the column (1-9): ");
-        fill_num = get_valid_input("Enter the number (1-9): ");
-
-        if(fill_row == -1 || fill_col == -1 || fill_num == -1){
-            printf("Input ended. Exiting game.\n");
-            break;
-        }
-       
-        fill_position.row = fill_row - 1;
-        fill_position.col = fill_col - 1;
-
-        if(is_valid_move(game.game_board, fill_position, fill_num)){
-            fill_square(game.game_board, fill_position, fill_num);
-        } else{
-            fprintf(stderr, "Invalid choice!\n");
-        }
-
+        return 1;
     }
+
+    // remove cells according to difficulty
+    if(generate_puzzle_board(game.game_board, level) == NULL){
+        fprintf(stderr, "Could not generate puzzle.\n");
+
+        free_board(game.game_board);
+
+        return 1;
+    }
+
+    // mark original clues so they cannot be modified
+    for(int row = 0; row < BOARD_SIZE; row++){
+
+        for(int col = 0; col < BOARD_SIZE; col++){
+
+            game.fixed_cells[row][col] = (game.game_board[row][col] != 0);
+        }
+    }
+
+    // assign game ID
+    game.id = stats.games_started + 1;
+
+    // record newly started game
+    record_game_started(&stats);
+
+    // start timer when player begins solving
+    struct timespec start = start_timer();
+
+    if(play_game(&game)){
+
+        struct timespec end = end_timer();
+
+        double elapsed_time = time_elapsed(start, end);
+
+        printf("\nCongratulations! You solved the Sudoku!\n");
+        printf("Completion time: %.2f seconds\n", elapsed_time);
+
+        // record completed game
+        record_game_completed(&stats, level, elapsed_time);
+
+    } else{
+        printf("\nGame ended without being completed.\n");
+    }
+
+    // print updated statistics
+    printf("\n");
+    print_statistics(&stats);
+
+    // save statistics
+    if(!save_statistics(&stats, "stats.dat")){
+        fprintf(stderr, "Warning: Could not save statistics.\n");
+    }
+
+    // free allocated memory
+    free_board(game.game_board);
 
     return 0;
 }
