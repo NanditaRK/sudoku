@@ -31,15 +31,15 @@ int main(void){
 
     printf("\nInput N to start a new game or any other key to exit: ");
 
-    char user_input;
+    char user_input[100];
 
-    if(scanf(" %c", &user_input) != 1){
+    if(fgets(user_input, sizeof(user_input), stdin) == NULL){
         return 0;
     }
 
-    user_input = toupper((unsigned char)user_input);
+    user_input[0] = toupper((unsigned char)user_input[0]);
 
-    if(user_input != 'N'){
+    if(user_input[0] != 'N'){
         return 0;
     }
 
